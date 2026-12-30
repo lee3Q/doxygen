@@ -396,14 +396,10 @@ static void addIncludeFile(Def *def,FileDef *ifd,const Entry *root)
         iName=fd->name();
       }
       AUTO_TRACE_ADD("iName={}",iName);
-      if (fd->generateSourceFile()) // generate code for header
-      {
-        def->setIncludeFile(fd,iName,local,!root->includeName.empty());
-      }
-      else // put #include in the class documentation without link
-      {
-        def->setIncludeFile(nullptr,iName,local,true);
-      }
+      // A source page only determines whether the include can be linked.
+      // An explicit \headerfile <> has an include file but no include name.
+      const bool explicitInclude = !root->includeFile.empty() || !root->includeName.empty();
+      def->setIncludeFile(fd->generateSourceFile() ? fd : nullptr,iName,local,explicitInclude);
     }
   }
 }
