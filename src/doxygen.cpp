@@ -400,9 +400,10 @@ static void addIncludeFile(Def *def,FileDef *ifd,const Entry *root)
       {
         def->setIncludeFile(fd,iName,local,!root->includeName.empty());
       }
-      else // put #include in the class documentation without link
+      else // show the include without a link
       {
-        def->setIncludeFile(nullptr,iName,local,true);
+        // An inferred header is not an explicit \headerfile for a member or namespace.
+        def->setIncludeFile(nullptr,iName,local,!root->includeFile.empty() || !root->includeName.empty());
       }
     }
   }
