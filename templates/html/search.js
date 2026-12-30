@@ -256,14 +256,10 @@ function SearchBox(name, resultsPath, extension) {
     // strip leading whitespace
     const searchValue = this.DOMSearchField().value.replace(/^ +/, "");
 
-    const code = searchValue.toLowerCase().charCodeAt(0);
-    let idxChar = searchValue.substr(0, 1).toLowerCase();
-    if ( 0xD800 <= code && code <= 0xDBFF && searchValue > 1) { // surrogate pair
-      idxChar = searchValue.substr(0, 2);
-    }
-
+    // The index has one file per Unicode code point, not per UTF-16 code unit.
+    const [idxChar] = searchValue.toLowerCase();
+    const idx = Array.from(indexSectionsWithContent[this.searchIndex]).indexOf(idxChar);
     let jsFile;
-    let idx = indexSectionsWithContent[this.searchIndex].indexOf(idxChar);
     if (idx!=-1) {
       const hexCode=idx.toString(16);
       jsFile = this.resultsPath + indexSectionNames[this.searchIndex] + '_' + hexCode + '.js';
