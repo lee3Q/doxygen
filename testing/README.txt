@@ -87,3 +87,6 @@ the flag TEST_FLAGS with make
 The PDF table-wrapping and parameter-pagination regression test additionally
 requires pdflatex, the LaTeX packages used by Doxygen, and pdftotext. Run it with:
   python testing/test_latex_table_width.py --doxygen /path/to/doxygen
+
+Check inferred and explicit member headers in HTML with:
+  python testing/test_member_headerfile.py --doxygen /path/to/doxygen
