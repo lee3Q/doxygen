@@ -396,14 +396,9 @@ static void addIncludeFile(Def *def,FileDef *ifd,const Entry *root)
         iName=fd->name();
       }
       AUTO_TRACE_ADD("iName={}",iName);
-      if (fd->generateSourceFile()) // generate code for header
-      {
-        def->setIncludeFile(fd,iName,local,!root->includeName.empty());
-      }
-      else // put #include in the class documentation without link
-      {
-        def->setIncludeFile(nullptr,iName,local,true);
-      }
+      // Only force an explicitly requested include, with or without a source link.
+      bool explicitHeader = !root->includeFile.empty() || !root->includeName.empty();
+      def->setIncludeFile(fd->generateSourceFile() ? fd : nullptr,iName,local,explicitHeader);
     }
   }
 }
